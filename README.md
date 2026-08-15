@@ -9,6 +9,23 @@ process tree — no orphan processes left behind.
 
 ---
 
+## Download
+
+Click a link below to download directly (also listed on the
+[Releases](https://github.com/noctis7/deepseek-harness-launcher/releases/tag/v0.0.1) page):
+
+| Asset | Description |
+|-------|-------------|
+| [Download `DSH-Launcher-0.0.1-setup.exe`](https://github.com/noctis7/deepseek-harness-launcher/releases/download/v0.0.1/DSH-Launcher-0.0.1-setup.exe) | NSIS installer — choose the install path, adds Start Menu / desktop shortcuts |
+| [Download `DSH-Launcher-0.0.1.zip`](https://github.com/noctis7/deepseek-harness-launcher/releases/download/v0.0.1/DSH-Launcher-0.0.1.zip) | The unpacked app folder, zipped (for manual deployment) |
+
+Pick the portable `.zip` for a quick start, or `-setup.exe` if you want a proper installation.
+
+> The launcher itself is bundled, but the DeepSeek Harness it starts still needs Node.js —
+> see [Requirements](#requirements).
+
+---
+
 ## What it does
 
 - **Start** — spawns DSH (`dsh web`) and streams its logs into the UI.
