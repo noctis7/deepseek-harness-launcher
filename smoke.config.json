@@ -1,0 +1,16 @@
+{
+  "$comment": "Smoke-test config: serve on an alternate port with a throwaway DSH_HOME, no browser, inherit stdio. Run with DSH_LAUNCHER_CONFIG pointing here + DSH_LAUNCHER_AUTO_QUIT_MS to auto-stop.",
+  "command": ["node", "apps/cli/lib/bin.js", "web"],
+  "cwd": "D:\\DeepseekHarness\\deepseek-harness",
+  "port": 3090,
+  "host": "127.0.0.1",
+  "url": "http://127.0.0.1:3090",
+  "autoOpen": false,
+  "stdio": "inherit",
+  "readyTimeoutMs": 60000,
+  "shutdownTimeoutMs": 8000,
+  "onClose": "stop",
+  "env": {
+    "DSH_HOME": "D:\\DeepseekHarness\\deepseek-harness-launcher\\.tmp-dsh-home"
+  }
+}

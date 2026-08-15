@@ -1,0 +1,10 @@
+node_modules/
+out/
+release/
+dist/
+.pnpm-store/
+*.log
+.tmp-dsh-home/
+.tmp-icons/
+.DS_Store
+.AGENTS.md

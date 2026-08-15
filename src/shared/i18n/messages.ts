@@ -1,0 +1,236 @@
+/**
+ * Message catalog for the launcher UI. `zh-CN` is the source of truth for the
+ * key set; `en-US` is typed as `Record<MessageKey, string>` so a missing key
+ * fails compilation.
+ */
+
+import type { Locale } from '../types/i18n.ts'
+
+const zhCN = {
+  // App / navigation
+  'app.loading': '加载中…',
+  'nav.home': '主页',
+  'nav.settings': '设置',
+
+  // Home
+  'home.target': '目标地址',
+  'home.notConfigured': '尚未配置',
+  'home.openWeb': '打开网页',
+  'home.start': '启动 harness',
+  'home.stop': '关闭 harness',
+  'home.logs': '日志',
+  'home.noLogs': '（暂无日志）',
+
+  // Lifecycle state
+  'state.idle': '已停止',
+  'state.starting': '启动中…',
+  'state.running': '运行中',
+  'state.stopping': '停止中…',
+  'state.failed': '出错',
+  'state.alreadyRunning': '已在运行',
+
+  // Common
+  'common.saveFailed': '保存失败：{msg}',
+
+  // Wizard
+  'wizard.title': '首次配置',
+  'wizard.subtitle': '选择 deepseek-harness 的启动方式，填写后即可使用。',
+  'wizard.language': '语言',
+  'wizard.launchMode': '启动方式',
+  'wizard.modeSource': '源码模式',
+  'wizard.modeSourceDesc': '选择本机 deepseek-harness 仓库目录（node 直接启动）',
+  'wizard.modeNpm': 'npm 发布包',
+  'wizard.modeNpmDesc': '通过 npx 拉取 @deepseek-ai/dsh 并启动（无需本地仓库）',
+  'wizard.modeCustom': '自定义命令',
+  'wizard.modeCustomDesc': '填写自己的启动命令（含参数）',
+  'wizard.dshPath': 'deepseek-harness 目录',
+  'wizard.dshPathPlaceholder': '请设置 deepseek-harness 的工程目录',
+  'wizard.chooseDir': '选择目录…',
+  'wizard.launchCommand': '启动命令',
+  'wizard.npmMode': 'npm 模式',
+  'wizard.npmModeDesc1': '将执行 ',
+  'wizard.npmModeDesc2': '，首次启动会自动下载依赖。',
+  'wizard.port': '监听端口',
+  'wizard.portDesc': 'Web 界面将通过 http://127.0.0.1:{port} 访问',
+  'wizard.portInvalid': '端口必须是 1–65535 的整数。',
+  'wizard.installHint': '还未安装 deepseek-harness ?',
+  'wizard.installA': '方式 A（npm，推荐）：',
+  'wizard.installA1': '安装 Node.js 后运行 ',
+  'wizard.installA2': '（或全局安装 ',
+  'wizard.installA3': '），然后在上方选择「npm 发布包」。',
+  'wizard.installB': '方式 B（源码）：',
+  'wizard.installB1': '，然后在上方选择「源码模式」并指向该 checkout 目录。',
+  'wizard.installDeps': '前置依赖：',
+  'wizard.installDepsDesc': 'Node.js ^22.19.0 或 ≥24.0.0、pnpm。',
+  'wizard.installMore': '具体安装与使用方式请参照',
+  'wizard.installMoreLink': 'GitHub 仓库。',
+  'wizard.envDetect': '环境检测',
+  'wizard.detecting': '检测中…',
+  'wizard.detect': '检测环境',
+  'wizard.sourceDir': '源码目录',
+  'wizard.sourceDirInvalid': '目录校验未通过，请选择包含 package.json 与 CLI 入口的 deepseek-harness 目录。',
+  'wizard.npxMissing': '未检测到可用的 npx，请先安装 Node.js（或改用源码模式）。',
+  'wizard.saving': '保存中…',
+  'wizard.save': '校验并保存',
+
+  // Settings
+  'settings.title': '设置',
+  'settings.modeSourceDesc': '本机仓库目录',
+  'settings.modeNpmDesc': 'npx @deepseek-ai/dsh',
+  'settings.modeCustomDesc': '自填命令与参数',
+  'settings.check': '检测',
+  'settings.network': '网络',
+  'settings.port': '端口',
+  'settings.behavior': '行为',
+  'settings.autoStart': '启动应用时自动启动 harness',
+  'settings.closeBehavior': '点击窗口 ×',
+  'settings.tray': '最小化到系统托盘',
+  'settings.exit': '退出程序',
+  'settings.onClose': '退出时 harness',
+  'settings.onCloseStop': '停止（推荐）',
+  'settings.onCloseDetach': '保持运行（detach）',
+  'settings.shortcutAndReset': '快捷方式与重置',
+  'settings.createShortcut': '创建桌面快捷方式',
+  'settings.reset': '重置配置',
+  'settings.resetConfirm': '确定要重置全部配置吗？将回到首次配置向导。',
+  'settings.saved': '已保存。',
+  'settings.save': '保存设置',
+
+  // Tray
+  'tray.open': '打开主界面',
+  'tray.quit': '退出',
+
+  // Native dialogs
+  'dialog.closeTitle': '关闭窗口',
+  'dialog.closeMessage': '关闭窗口时你想要怎么处理？',
+  'dialog.closeDetail': '退出程序会同时停止 harness；最小化到托盘则继续在后台运行。此选择可在「设置」中修改。',
+  'dialog.pickDirTitle': '选择 deepseek-harness 目录',
+
+  // Environment detection
+  'detect.notFound': '未找到',
+  'detect.nodeInstall': '请安装 Node.js（https://nodejs.org）。',
+  'detect.nodeUpgrade': '需要 Node.js ^22.19.0 或 ≥24.0.0，请到 https://nodejs.org 升级。',
+  'detect.pnpmInstall': '请先安装 pnpm：npm i -g pnpm（或 corepack enable）。',
+  'detect.npxInstall': 'npx 随 Node.js 自带，请升级 Node.js。',
+  'detect.dirOk': '目录有效（含 package.json 与 CLI 入口）',
+  'detect.dirInvalid': '目录无效（package.json: {pkg}，CLI 入口: {cli}）',
+
+  // Shortcut
+  'shortcut.winOnly': '当前版本仅支持在 Windows 上创建快捷方式。',
+  'shortcut.failed': '创建失败：{msg}',
+  'shortcut.failedExit': '创建失败：exit code {code}',
+  'shortcut.ok': '已创建桌面快捷方式。',
+}
+
+export type MessageKey = keyof typeof zhCN
+
+const enUS: Record<MessageKey, string> = {
+  'app.loading': 'Loading…',
+  'nav.home': 'Home',
+  'nav.settings': 'Settings',
+
+  'home.target': 'Target URL',
+  'home.notConfigured': 'Not configured yet',
+  'home.openWeb': 'Open Web UI',
+  'home.start': 'Start harness',
+  'home.stop': 'Stop harness',
+  'home.logs': 'Logs',
+  'home.noLogs': '(no logs yet)',
+
+  'state.idle': 'Stopped',
+  'state.starting': 'Starting…',
+  'state.running': 'Running',
+  'state.stopping': 'Stopping…',
+  'state.failed': 'Error',
+  'state.alreadyRunning': 'Already running',
+
+  'common.saveFailed': 'Save failed: {msg}',
+
+  'wizard.title': 'Initial Setup',
+  'wizard.subtitle': 'Choose how to launch deepseek-harness, fill in the details and you are ready to go.',
+  'wizard.language': 'Language',
+  'wizard.launchMode': 'Launch method',
+  'wizard.modeSource': 'Source mode',
+  'wizard.modeSourceDesc': 'Select the local deepseek-harness repo directory (launched directly by node)',
+  'wizard.modeNpm': 'npm package',
+  'wizard.modeNpmDesc': 'Fetch and launch @deepseek-ai/dsh via npx (no local repo needed)',
+  'wizard.modeCustom': 'Custom command',
+  'wizard.modeCustomDesc': 'Enter your own launch command (with arguments)',
+  'wizard.dshPath': 'deepseek-harness directory',
+  'wizard.dshPathPlaceholder': 'Set the deepseek-harness project directory',
+  'wizard.chooseDir': 'Choose directory…',
+  'wizard.launchCommand': 'Launch command',
+  'wizard.npmMode': 'npm mode',
+  'wizard.npmModeDesc1': 'Will run ',
+  'wizard.npmModeDesc2': '; the first launch downloads dependencies automatically.',
+  'wizard.port': 'Listening port',
+  'wizard.portDesc': 'The web UI will be reachable at http://127.0.0.1:{port}',
+  'wizard.portInvalid': 'The port must be an integer between 1–65535.',
+  'wizard.installHint': "Haven't installed deepseek-harness yet?",
+  'wizard.installA': 'Method A (npm, recommended):',
+  'wizard.installA1': 'After installing Node.js, run ',
+  'wizard.installA2': '(or install globally via ',
+  'wizard.installA3': '), then choose "npm package" above.',
+  'wizard.installB': 'Method B (source):',
+  'wizard.installB1': ', then choose "Source mode" above and point it at the checkout directory.',
+  'wizard.installDeps': 'Prerequisites:',
+  'wizard.installDepsDesc': 'Node.js ^22.19.0 or ≥24.0.0, pnpm.',
+  'wizard.installMore': 'For detailed installation and usage instructions, see the',
+  'wizard.installMoreLink': 'GitHub repository.',
+  'wizard.envDetect': 'Environment check',
+  'wizard.detecting': 'Checking…',
+  'wizard.detect': 'Check environment',
+  'wizard.sourceDir': 'Source directory',
+  'wizard.sourceDirInvalid': 'Directory validation failed. Select the deepseek-harness directory that contains package.json and the CLI entry.',
+  'wizard.npxMissing': 'No usable npx found. Install Node.js first (or switch to source mode).',
+  'wizard.saving': 'Saving…',
+  'wizard.save': 'Validate & Save',
+
+  'settings.title': 'Settings',
+  'settings.modeSourceDesc': 'Local repo directory',
+  'settings.modeNpmDesc': 'npx @deepseek-ai/dsh',
+  'settings.modeCustomDesc': 'Custom command and arguments',
+  'settings.check': 'Check',
+  'settings.network': 'Network',
+  'settings.port': 'Port',
+  'settings.behavior': 'Behavior',
+  'settings.autoStart': 'Start harness automatically on launch',
+  'settings.closeBehavior': 'When clicking window ×',
+  'settings.tray': 'Minimize to system tray',
+  'settings.exit': 'Quit application',
+  'settings.onClose': 'On exit, harness',
+  'settings.onCloseStop': 'Stop (recommended)',
+  'settings.onCloseDetach': 'Keep running (detach)',
+  'settings.shortcutAndReset': 'Shortcut & Reset',
+  'settings.createShortcut': 'Create desktop shortcut',
+  'settings.reset': 'Reset configuration',
+  'settings.resetConfirm': 'Reset all settings? You will return to the first-run wizard.',
+  'settings.saved': 'Saved.',
+  'settings.save': 'Save settings',
+
+  'tray.open': 'Open main window',
+  'tray.quit': 'Quit',
+
+  'dialog.closeTitle': 'Close window',
+  'dialog.closeMessage': 'What should happen when you close the window?',
+  'dialog.closeDetail': 'Quitting also stops harness; minimizing to the tray keeps it running in the background. You can change this in Settings.',
+  'dialog.pickDirTitle': 'Choose the deepseek-harness directory',
+
+  'detect.notFound': 'Not found',
+  'detect.nodeInstall': 'Install Node.js (https://nodejs.org).',
+  'detect.nodeUpgrade': 'Node.js ^22.19.0 or ≥24.0.0 is required. Upgrade at https://nodejs.org.',
+  'detect.pnpmInstall': 'Install pnpm first: npm i -g pnpm (or corepack enable).',
+  'detect.npxInstall': 'npx ships with Node.js; please upgrade Node.js.',
+  'detect.dirOk': 'Directory valid (contains package.json and the CLI entry)',
+  'detect.dirInvalid': 'Directory invalid (package.json: {pkg}, CLI entry: {cli})',
+
+  'shortcut.winOnly': 'Creating shortcuts is only supported on Windows in this version.',
+  'shortcut.failed': 'Failed to create shortcut: {msg}',
+  'shortcut.failedExit': 'Failed to create shortcut: exit code {code}',
+  'shortcut.ok': 'Desktop shortcut created.',
+}
+
+export const messages: Record<Locale, Record<MessageKey, string>> = {
+  'zh-CN': zhCN,
+  'en-US': enUS,
+}

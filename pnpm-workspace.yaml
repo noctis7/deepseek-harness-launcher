@@ -1,0 +1,7 @@
+# pnpm 11 起，允许运行构建脚本（postinstall）的设置迁移到 pnpm-workspace.yaml。
+# electron 的 postinstall 下载运行时二进制、esbuild 的 postinstall 校验平台二进制，必须放行，
+# 否则安装会报 ERR_PNPM_IGNORED_BUILDS。
+allowBuilds:
+  electron: true
+  esbuild: true
+

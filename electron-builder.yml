@@ -1,0 +1,30 @@
+# electron-builder packaging config. Run `pnpm build:win` to produce in `release/`:
+#   - a portable single-file .exe (DSH-Launcher-<version>.exe, no "portable" tag)
+#   - an NSIS installer (DSH-Launcher-<version>-setup.exe) that lets the user pick the install path.
+# App icons live in `build/` (icon.ico for Windows, icon.png as the 512×512 source);
+# regenerate via `scripts/generate-icons.ps1`.
+appId: com.dsh.launcher
+productName: DSH-Launcher
+directories:
+  buildResources: build
+  output: release
+files:
+  - out/**/*
+  - package.json
+  - "!**/*.map"
+asarUnpack:
+  - resources/**
+win:
+  icon: build/icon.ico
+  executableName: DSH-Launcher
+  target:
+    - portable
+    - nsis
+portable:
+  artifactName: DSH-Launcher-${version}.exe
+nsis:
+  artifactName: DSH-Launcher-${version}-setup.exe
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: DSH-Launcher
+  uninstallDisplayName: DSH-Launcher
